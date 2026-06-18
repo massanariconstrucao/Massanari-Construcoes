@@ -1,0 +1,44 @@
+// MENU TRANSPARENTE > GLASS AO DESCER
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("open");
+}
+
+const header = document.querySelector("header");
+
+window.addEventListener("scroll", ()=>{
+
+if(window.scrollY > 40){
+header.classList.add("glass");
+}else{
+header.classList.remove("glass");
+}
+
+});
+
+//menu ativado 
+const sections = document.querySelectorAll("section[id]");
+const menuLinks = document.querySelectorAll("#menu a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach(section => {
+    const top = section.offsetTop - 130;
+    const height = section.clientHeight;
+
+    if (scrollY >= top && scrollY < top + height) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  menuLinks.forEach(link => {
+    if (link.getAttribute("href") === "#" + current) {
+      if (!link.classList.contains("active")) {
+        link.classList.add("active");
+      }
+    } else {
+      link.classList.remove("active");
+    }
+  });
+});
